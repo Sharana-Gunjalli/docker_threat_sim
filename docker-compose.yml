@@ -1,0 +1,14 @@
+services:
+  collector:
+    build: ./services/collector
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../../outputs/docker_threat_sim:/app/outputs
+
+  generator:
+    build: ./services/generator
+    environment:
+      - COLLECTOR_URL=http://collector:8000/ingest
+    depends_on:
+      - collector
